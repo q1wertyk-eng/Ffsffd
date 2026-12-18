@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#313338"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>BotChat</title><style>
+:root{--bg:#313338;--bg2:#2b2d31;--bg3:#1e1f22;--tx:#dbdee1;--mu:#949ba4;--ac:#5865f2;--fs:16px;--r:50%;--in:#383a40}
+body.light{--bg:#fff;--bg2:#f2f3f5;--bg3:#e3e5e8;--tx:#2e3338;--mu:#5c6068;--in:#ebedef}
+body.amoled{--bg:#000;--bg2:#0b0b0b;--bg3:#161616;--in:#1a1a1a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:var(--fs)/1.35 system-ui,sans-serif;overflow:hidden}
+button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+#app{display:flex;flex-direction:column;height:100dvh;position:relative;padding-top:env(safe-area-inset-top)}
+header,footer{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--bg)}
+header{border-bottom:1px solid var(--bg3)}#ht{flex:1;min-width:0;cursor:pointer}#ht small{display:block;color:var(--mu);font-size:.7em}
+.ib{font-size:20px;padding:6px 8px}
+footer{align-items:flex-end;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#in{flex:1;background:var(--in);border:0;border-radius:20px;padding:9px 14px;color:var(--tx);font:inherit;resize:none;max-height:140px;outline:0}
+#snd{background:var(--ac);color:#fff;border-radius:50%;width:40px;height:40px;flex:none}
+#flt{margin:6px 10px;padding:8px;border-radius:8px;border:0;background:var(--in);color:var(--tx)}
+#list{flex:1;overflow-y:auto;overscroll-behavior:contain;background-size:cover;background-position:center;background-attachment:local}
+.m{padding:1px 12px}.m:active{background:#ffffff0c}.m.me{background:#faa61a14;box-shadow:inset 3px 0 #faa61a}.m:not(.g){margin-top:14px}
+.row{display:flex;gap:12px}.av{width:40px;height:40px;border-radius:var(--r);object-fit:cover;flex:none}
+.sp{width:40px;flex:none;font-size:10px;color:var(--mu);text-align:right;padding-top:5px;opacity:.6}
+.bd{min-width:0;flex:1}.hd{display:flex;align-items:center;gap:6px}.hd b{font-weight:600}.hd time{font-size:.72em;color:var(--mu)}
+.tag{background:var(--ac);color:#fff;font-size:.6em;padding:1px 4px;border-radius:4px;font-style:normal}
+.tx{white-space:pre-wrap;word-break:break-word}.ed{color:var(--mu);font-size:.7em}
+.rp{display:flex;align-items:center;gap:6px;margin:0 0 2px 20px;padding-left:12px;font-size:.8em;color:var(--mu);border-left:2px solid var(--mu);border-top:2px solid var(--mu);border-radius:8px 0 0 0;height:17px;overflow:hidden;white-space:nowrap}
+.rp img{width:16px;height:16px;border-radius:50%}.rp span{overflow:hidden;text-overflow:ellipsis}
+.em{height:1.375em;width:1.375em;vertical-align:-.3em;object-fit:contain}.jb{font-size:2.4em;line-height:1.1}.jb .em{height:48px;width:48px}
+.at{display:block;max-width:100%;max-height:320px;border-radius:8px;margin-top:4px}
+.eb{border-left:4px solid var(--ac);background:var(--bg2);padding:6px 10px;border-radius:4px;margin-top:4px;font-size:.9em;max-width:420px}
+.rxs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.rx{background:var(--bg2);border:1px solid transparent;border-radius:8px;padding:1px 6px;font-size:.85em}.rx.me{border-color:var(--ac);background:#5865f233}.rx .em{height:1.1em;width:1.1em}
+pre,code{background:var(--bg3);border-radius:4px;font-family:monospace;font-size:.9em}code{padding:1px 4px}pre{padding:8px;overflow:auto;margin:4px 0;white-space:pre-wrap}
+blockquote{margin:0;padding-left:8px;border-left:4px solid var(--mu)}a{color:#00a8fc}
+.mn{background:#5865f245;border-radius:3px;padding:0 2px}.spo{background:var(--bg3);color:transparent;border-radius:3px}.spo.on{background:#8883;color:inherit}
+.dv{text-align:center;color:var(--mu);font-size:.75em;margin:14px 12px 4px;border-top:1px solid var(--bg3);line-height:0}.dv span{background:var(--bg);padding:0 8px}
+.sy,.st{color:var(--mu);font-size:.85em;text-align:center;padding:6px}.fl{animation:f 1.2s}@keyframes f{0%,60%{background:#5865f255}}
+#ty{height:18px;font-size:.78em;color:var(--mu);padding:0 14px}
+#bar{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--bg2);font-size:.85em;color:var(--mu)}#bar span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#dn{position:absolute;right:14px;bottom:100px;background:var(--ac);color:#fff;border-radius:20px;padding:8px 14px;z-index:3}
+.sheet{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;z-index:9}
+#shc{background:var(--bg2);width:100%;max-height:78vh;overflow:auto;border-radius:16px 16px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+#shc button{display:block;width:100%;text-align:left;padding:12px;border-radius:8px}#shc button:active{background:var(--bg3)}.dg{color:#f23f43}
+#shc label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}
+#shc input:not([type=checkbox]):not([type=range]),#shc textarea,#shc select,#login input{background:var(--in);color:var(--tx);border:0;border-radius:6px;padding:8px;font:inherit}
+#shc h3{margin:0 0 6px}.pv{color:var(--mu);font-size:.85em;padding:0 4px 4px}.er{display:flex;justify-content:space-around;font-size:26px;padding:6px 0}.er b{padding:4px}
+.eg{display:flex;flex-wrap:wrap;gap:4px;font-size:26px}.eg>*{padding:4px;cursor:pointer}.eg img{width:36px;height:36px;object-fit:contain}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:4px}.gr button{text-align:center!important;background:var(--bg3)}
+#login{padding:24px;max-width:440px;margin:auto;overflow:auto;height:100%}#login input{width:100%;margin:6px 0 14px}
+#login button{background:var(--ac);color:#fff;padding:12px;border-radius:8px;width:100%;font-weight:600}#le{color:#f23f43;margin-top:10px}#login small{color:var(--mu)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000d;color:#fff;padding:8px 14px;border-radius:20px;opacity:0;transition:.2s;pointer-events:none;z-index:20;max-width:90%;text-align:center}#toast.on{opacity:1}
+#lb{position:fixed;inset:0;background:#000e;z-index:15;display:flex;align-items:center;justify-content:center}#lb img{max-width:100%;max-height:100%}
+</style></head><body>
+<div id="login"><h2>🤖 BotChat</h2>
+<label>Токен бота</label><input id="tk" type="text" name="bot-token-x" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="MTIz...">
+<label>ID канала</label><input id="ci0" inputmode="numeric" placeholder="123456789012345678">
+<button id="go">Войти</button><div id="le"></div>
+<p><small>1) Developer Portal → Bot → включи <b>Message Content Intent</b>.<br>2) Права бота: View Channel, Read Message History, Send Messages, Add Reactions, Attach Files.<br>3) ID канала: Настройки Discord → Расширенные → Режим разработчика, затем долгий тап по каналу → Копировать ID.<br>Токен хранится только в этом браузере.</small></p></div>
+<div id="app" hidden>
+<header><button class="ib" id="bch">☰</button><div id="ht"><b id="cn"></b><small id="cs"></small></div><button class="ib" id="bs">🔍</button><button class="ib" id="bset">⚙️</button></header>
+<input id="flt" placeholder="Поиск по загруженным сообщениям…" hidden>
+<div id="list"></div><button id="dn" hidden></button><div id="ty"></div><div id="bar" hidden></div>
+<footer><button class="ib" id="att">＋</button><textarea id="in" rows="1" placeholder="Написать от имени бота…"></textarea><button class="ib" id="emo">😀</button><button class="ib" id="fun">⚡</button><button id="snd">➤</button></footer>
+<input type="file" id="fi" multiple hidden></div>
+<div id="sh" class="sheet" hidden><div id="shc"></div></div><div id="lb" hidden></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]),cdn='https://cdn.discordapp.com/';
+const D={token:'',channel:'',theme:'dark',ac:'#5865f2',fs:16,r:50,grp:1,ts:1,ping:0,typ:0,poll:3,bg:'',quick:'ку\nладно\nхыхвхахаха'};
+let S=Object.assign({},D,JSON.parse(localStorage.bc||'{}')),save=()=>localStorage.bc=JSON.stringify(S);
+let me,ch,gid,roles={},mem={},cname={},gch=[],gemo=[],msgs=[],ids=new Set,reply=null,edit=null,rping=0,pend=[],ws,seq,hb,gwOk=0,busy=0,done=0,newc=0,typ={},tn={},dly=0,lt=0;
+const cmp=(a,b)=>a.id.length-b.id.length||(a.id>b.id?1:-1);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)};
+const api=async(p,o={})=>{const h={Authorization:'Bot '+S.token};let b=o.body;
+ if(b&&!(b instanceof FormData)){h['Content-Type']='application/json';b=JSON.stringify(b)}
+ const r=await fetch('https://discord.com/api/v10'+p,{method:o.method||'GET',headers:h,body:b}).catch(()=>{throw Error('нет ответа от Discord на запрос '+(o.method||'GET')+' '+p.split('?')[0].replace(/\d{6,}/g,'…')+' (сеть, VPN или блокировщик)')});
+ if(r.status==429){const j=await r.json();await new Promise(z=>setTimeout(z,j.retry_after*1000+100));return api(p,o)}
+ if(r.status==204)return null;const j=await r.json().catch(()=>null);
+ if(!r.ok)throw Error(j&&j.message||r.status);return j};
+/* ---------- имена, аватарки, цвета ---------- */
+const rc=a=>{let b=null;for(const i of a){const r=roles[i];if(r&&r.color&&(!b||r.position>b.position))b=r}return b?'#'+b.color.toString(16).padStart(6,'0'):''};
+const setMem=(id,m)=>mem[id]={nick:m.nick,avatar:m.avatar,color:rc(m.roles||[])};
+const nm=u=>mem[u.id]&&mem[u.id].nick||u.global_name||u.username,col=u=>mem[u.id]&&mem[u.id].color||'';
+const av=u=>{const m=mem[u.id];if(m&&m.avatar&&gid)return `${cdn}guilds/${gid}/users/${u.id}/avatars/${m.avatar}.webp?size=64`;
+ return u.avatar?`${cdn}avatars/${u.id}/${u.avatar}.${u.avatar.startsWith('a_')?'gif':'webp'}?size=64`:`${cdn}embed/avatars/${Number((BigInt(u.id)>>22n)%6n)}.png`};
+const need=u=>{if(!gid||mem[u.id])return;mem[u.id]={};api(`/guilds/${gid}/members/${u.id}`).then(m=>{setMem(u.id,m);rr()}).catch(()=>{})};
+const un=(i,m)=>{const u=((m&&m.mentions)||[]).find(x=>x.id==i);return u?nm(u):mem[i]&&mem[i].nick||'user'};
+/* ---------- markdown ---------- */
+function md(t,m){const k=[],K=h=>'\0'+(k.push(h)-1)+'\0';
+ t=esc(t).replace(/```(?:\w*\n)?([\s\S]*?)```/g,(_,c)=>K('<pre>'+c+'</pre>')).replace(/`([^`\n]+)`/g,(_,c)=>K('<code>'+c+'</code>'))
+ .replace(/&lt;(a?):(\w+):(\d+)&gt;/g,(_,a,n,i)=>K(`<img class=em src="${cdn}emojis/${i}.${a?'gif':'webp'}?size=48" alt=":${n}:">`))
+ .replace(/&lt;@!?(\d+)&gt;/g,(_,i)=>K(`<span class=mn>@${esc(un(i,m))}</span>`))
+ .replace(/&lt;@&amp;(\d+)&gt;/g,(_,i)=>K(`<span class=mn>@${esc(roles[i]?roles[i].name:'роль')}</span>`))
+ .replace(/&lt;#(\d+)&gt;/g,(_,i)=>K(`<span class=mn>#${esc(cname[i]||'канал')}</span>`))
+ .replace(/(https?:\/\/[^\s<]+)/g,u=>K(`<a href="${u}" target=_blank rel=noopener>${u}</a>`))
+ .replace(/\*\*([\s\S]+?)\*\*/g,'<b>$1</b>').replace(/__([\s\S]+?)__/g,'<u>$1</u>').replace(/\*([^*\n]+)\*/g,'<i>$1</i>')
+ .replace(/(^|\s)_([^_\n]+)_(?=\s|$)/g,'$1<i>$2</i>').replace(/~~([\s\S]+?)~~/g,'<s>$1</s>').replace(/\|\|([\s\S]+?)\|\|/g,'<span class=spo>$1</span>')
+ .replace(/^&gt; (.*)$/gm,'<blockquote>$1</blockquote>').replace(/^#{1,3} (.*)$/gm,'<b>$1</b>');
+ return t.replace(/\0(\d+)\0/g,(_,i)=>k[i])}
+/* ---------- рендер ---------- */
+let rt;const rr=()=>{clearTimeout(rt);rt=setTimeout(render,40)};
+function mh(m,g){
+ if(![0,19,20].includes(m.type)){m.sys=1;return `<div class=sy>${esc(nm(m.author))} — ${{7:'присоединился(ась)',6:'закрепил(а) сообщение'}[m.type]||'системное событие'}</div>`}
+ m.sys=0;need(m.author);let rp='';
+ if(m.type==19&&m.message_reference){const r=m.referenced_message;
+  rp=r?(need(r.author),`<div class=rp data-j="${r.id}"><img src="${av(r.author)}"><b style="color:${col(r.author)}">@${esc(nm(r.author))}</b><span>${esc((r.content||'📎 вложение').replace(/\n/g,' ').slice(0,90))}</span></div>`):'<div class=rp><i>Исходное сообщение удалено</i></div>'}
+ const t=new Date(m.timestamp).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}),c=m.content||'';
+ const jb=c&&/^(\s*(<a?:\w+:\d+>|\p{Extended_Pictographic}\uFE0F?))+\s*$/u.test(c);let ex='';
+ for(const a of m.attachments||[]){const ct=a.content_type||'';ex+=ct.startsWith('image')?`<img class=at loading=lazy src="${a.proxy_url||a.url}" data-z="${a.url}">`:ct.startsWith('video')?`<video class=at controls preload=metadata src="${a.url}"></video>`:`<a href="${a.url}" target=_blank>📎 ${esc(a.filename)}</a><br>`}
+ for(const e of m.embeds||[]){if((e.type=='image'||e.type=='gifv')&&e.thumbnail)ex+=`<img class=at loading=lazy src="${e.thumbnail.proxy_url||e.thumbnail.url}" data-z="${e.thumbnail.url}">`;
+  else if(e.title||e.description)ex+=`<div class=eb style="border-color:${e.color?'#'+e.color.toString(16).padStart(6,'0'):'var(--ac)'}"><b>${esc(e.title||'')}</b><div>${esc((e.description||'').slice(0,300))}</div>${e.image?`<img class=at src="${e.image.proxy_url||e.image.url}">`:''}</div>`}
+ for(const s of m.sticker_items||[])ex+=s.format_type==3?'🧩 стикер':`<img class=at style="width:120px" src="https://media.discordapp.net/stickers/${s.id}.png?size=160">`;
+ if(m.reactions&&m.reactions.length)ex+='<div class=rxs>'+m.reactions.map(r=>`<span class="rx${r.me?' me':''}" data-e="${rk(r.emoji)}">${r.emoji.id?`<img class=em src="${cdn}emojis/${r.emoji.id}.webp?size=32">`:r.emoji.name} ${r.count}</span>`).join('')+'</div>';
+ const mine=me&&(m.mentions||[]).some(u=>u.id==me.id);
+ return `<div class="m${g?' g':''}${mine?' me':''}" data-id="${m.id}">${rp}<div class=row>${g?`<span class=sp>${S.ts?t:''}</span>`:`<img class=av src="${av(m.author)}">`}<div class=bd>${g?'':`<div class=hd><b style="color:${col(m.author)}">${esc(nm(m.author))}</b>${m.author.bot?'<i class=tag>БОТ</i>':''}${S.ts?`<time>${t}</time>`:''}</div>`}<div class="tx${jb?' jb':''}">${md(c,m)}${m.edited_timestamp?'<span class=ed> (изменено)</span>':''}</div>${ex}</div></div></div>`}
+const rk=e=>e.id?e.name+':'+e.id:e.name;
+function render(){const L=$('#list'),near=L.scrollHeight-L.scrollTop-L.clientHeight<150,oh=L.scrollHeight,ot=L.scrollTop,q=$('#flt').value.toLowerCase();let h=done?'<div class=st>Это начало канала</div>':'',p=null,pd='';
+ for(const m of msgs){if(q&&!(m.content||'').toLowerCase().includes(q)&&!nm(m.author).toLowerCase().includes(q))continue;
+  const d=new Date(m.timestamp),ds=d.toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric'});
+  if(ds!=pd){h+=`<div class=dv><span>${ds}</span></div>`;pd=ds;p=null}
+  h+=mh(m,p&&S.grp&&!p.sys&&p.author.id==m.author.id&&m.type!=19&&d-new Date(p.timestamp)<420000?1:0);p=m}
+ L.innerHTML=h;
+ if(near||render.f)L.scrollTop=L.scrollHeight;else L.scrollTop=ot+(render.up?L.scrollHeight-oh:0);render.f=render.up=0}
+/* ---------- сообщения ---------- */
+function add(m){const o=ids.has(m.id)&&msgs.find(x=>x.id==m.id);if(o){Object.assign(o,m);return}ids.add(m.id);msgs.push(m);if(m.member)setMem(m.author.id,m.member)}
+async function load(before){if(busy)return;busy=1;
+ try{const a=await api(`/channels/${S.channel}/messages?limit=50`+(before?'&before='+before:''));if(a.length<50)done=1;a.forEach(add);msgs.sort(cmp);before?render.up=1:render.f=1;render()}
+ catch(e){toast('Ошибка загрузки: '+e.message)}busy=0}
+function live(m){const L=$('#list'),near=L.scrollHeight-L.scrollTop-L.clientHeight<200||m.author.id==me.id;add(m);msgs.sort(cmp);if(near)render.f=1;else{newc++;dn()}render()}
+async function pull(){if(gwOk||!S.channel||!msgs.length)return;try{const a=await api(`/channels/${S.channel}/messages?limit=50&after=${msgs[msgs.length-1].id}`);a.sort(cmp).forEach(live)}catch(e){}}
+setInterval(()=>{if(!document.hidden)pull()},Math.max(2,S.poll)*1000);document.addEventListener('visibilitychange',()=>!document.hidden&&pull());
+const dn=()=>{const L=$('#list'),n=L.scrollHeight-L.scrollTop-L.clientHeight>200;$('#dn').hidden=!n;$('#dn').textContent='↓'+(newc?' Новые ('+newc+')':'')};
+$('#dn').onclick=()=>{$('#list').scrollTop=1e9;newc=0;dn()};
+$('#list').addEventListener('scroll',()=>{const L=$('#list');if(L.scrollHeight-L.scrollTop-L.clientHeight<200)newc=0;dn();if(L.scrollTop<80&&!done&&!busy&&msgs.length)load(msgs[0].id)});
+/* ---------- gateway ---------- */
+function ev(t,d){
+ if(t=='READY')gwOk=1;
+ else if(d.channel_id!=S.channel)return;
+ else if(t=='MESSAGE_CREATE'){live(d);clearTimeout(typ[d.author.id]);delete typ[d.author.id];tyr()}
+ else if(t=='MESSAGE_UPDATE'){const m=msgs.find(x=>x.id==d.id);if(m){Object.assign(m,d);rr()}}
+ else if(t=='MESSAGE_DELETE'){msgs=msgs.filter(x=>x.id!=d.id);ids.delete(d.id);rr()}
+ else if(t.startsWith('MESSAGE_REACTION_'))refresh(d.message_id);
+ else if(t=='TYPING_START'&&d.user_id!=me.id){if(d.member){setMem(d.user_id,d.member);tn[d.user_id]=d.member.nick||d.member.user.global_name||d.member.user.username}
+  clearTimeout(typ[d.user_id]);typ[d.user_id]=setTimeout(()=>{delete typ[d.user_id];tyr()},9000);tyr()}}
+const tyr=()=>{const n=Object.keys(typ).map(i=>tn[i]||'кто-то');$('#ty').textContent=n.length?n.join(', ')+(n.length>1?' печатают…':' печатает…'):''};
+const refresh=id=>api(`/channels/${S.channel}/messages/${id}`).then(m=>{const o=msgs.find(x=>x.id==id);o&&Object.assign(o,m);rr()}).catch(()=>{});
+function gw(){clearInterval(hb);if(!S.token)return;ws=new WebSocket('wss://gateway.discord.gg/?v=10&encoding=json');
+ ws.onmessage=e=>{const p=JSON.parse(e.data);if(p.s)seq=p.s;
+  if(p.op==10){hb=setInterval(()=>ws.readyState==1&&ws.send(JSON.stringify({op:1,d:seq})),p.d.heartbeat_interval);ws.send(JSON.stringify({op:2,d:{token:S.token,intents:1|1<<9|1<<10|1<<11|1<<12|1<<13|1<<15,properties:{os:'android',browser:'bc',device:'bc'}}}))}
+  else if(p.op==0)ev(p.t,p.d)};
+ ws.onclose=e=>{gwOk=0;clearInterval(hb);if(e.code==4014||e.code==4013)toast('Включи Message Content Intent в Developer Portal! Пока режим опроса');else if(e.code!=4004&&S.token)setTimeout(gw,4000)};ws.onerror=()=>{}}
+/* ---------- открытие канала ---------- */
+async function open(id,first){const c=await api('/channels/'+id);S.channel=id;save();ch=c;msgs=[];ids=new Set;done=0;newc=0;typ={};cancel();
+ if(first||c.guild_id!=gid){gid=c.guild_id;roles={};gch=[];gemo=[];mem={};$('#cs').textContent='';
+  if(gid){const[r,g,e,n]=await Promise.all([api(`/guilds/${gid}/roles`).catch(()=>[]),api('/guilds/'+gid).catch(()=>({})),api(`/guilds/${gid}/emojis`).catch(()=>[]),api(`/guilds/${gid}/channels`).catch(()=>[])]);
+   r.forEach(x=>roles[x.id]=x);gemo=e;gch=n;n.forEach(x=>cname[x.id]=x.name);$('#cs').textContent=g.name||''}}
+ $('#cn').textContent=c.name?'# '+c.name:'Личные сообщения';render();await load()}
+async function boot(){me=await api('/users/@me');await open(S.channel,1);$('#login').hidden=1;$('#app').hidden=0;theme();gw()}
+$('#go').onclick=async()=>{S.token=$('#tk').value.replace(/\s|["'“”]/g,'').replace(/^Bot/i,'');S.channel=$('#ci0').value.replace(/\D/g,'');$('#le').textContent='';
+ const t=S.token,n=t.split('.').length-1;
+ if(t.length<50||n!=2){$('#le').textContent=`Это не токен бота: длина ${t.length}, точек ${n}. Нужен длинный токен вида xxx.yyy.zzz (Developer Portal → Bot → Reset Token → Copy).`;return}
+ $('#le').textContent='Проверяю…';
+ try{await boot();save()}catch(e){$('#le').textContent=`Ошибка: ${e.message}. Токен: ${t.length} симв., начало «${t.slice(0,6)}», конец «${t.slice(-4)}». Канал: ${S.channel}`}};
+if(S.token&&S.channel)boot().catch(e=>{$('#le').textContent='Ошибка: '+e.message});
+function theme(){document.body.className=S.theme;const s=document.documentElement.style;s.setProperty('--ac',S.ac);s.setProperty('--fs',S.fs+'px');s.setProperty('--r',S.r+'%');$('#list').style.backgroundImage=S.bg?`url("${S.bg}")`:''}
+/* ---------- листовые меню ---------- */
+const sh=(h,f)=>{$('#shc').innerHTML=h;$('#sh').hidden=0;f&&f($('#shc'))},cl=()=>$('#sh').hidden=1;
+$('#sh').onclick=e=>{if(e.target.id=='sh')cl()};
+const U='😀 😂 🤣 😊 😍 😘 😎 🤔 😅 😭 😡 🥺 😴 🤯 🥳 😏 🙄 😬 🤝 👍 👎 👏 🙏 💪 👀 🔥 ✨ 💯 ❤️ 💔 💀 ☠️ 🎉 🍕 🍺 ⭐ ✅ ❌ ❓ ❗ 🤡 👻 🤖 🐭 ☀️ 🌸'.split(' ');
+function pick(cb){sh(`<div class=eg>${U.map(u=>`<span data-u="${u}">${u}</span>`).join('')}${gemo.map((e,i)=>`<img data-i="${i}" src="${cdn}emojis/${e.id}.webp?size=48">`).join('')}</div>`,s=>s.onclick=e=>{const t=e.target;if(t.dataset.u){cl();cb({u:t.dataset.u})}else if(t.dataset.i){cl();const x=gemo[t.dataset.i];cb({n:x.name,id:x.id,a:x.animated})}})}
+function ins(t){const a=$('#in');a.setRangeText(t,a.selectionStart,a.selectionEnd,'end');a.focus();fit()}
+async function react(m,k){const mine=(m.reactions||[]).some(r=>r.me&&rk(r.emoji)==k);
+ try{await api(`/channels/${S.channel}/messages/${m.id}/reactions/${encodeURIComponent(k)}/@me`,{method:mine?'DELETE':'PUT'});refresh(m.id)}catch(e){toast('Реакция: '+e.message)}}
+function act(id){const m=msgs.find(x=>x.id==id);if(!m||m.sys)return;const own=m.author.id==me.id;
+ sh(`<div class=pv>${esc(nm(m.author))}: ${esc((m.content||'').slice(0,70))}</div><div class=er>${['👍','❤️','😂','😮','😢','🔥'].map(e=>`<b data-r="${e}">${e}</b>`).join('')}<b data-r="+">➕</b></div>
+ <button data-a=rep>↩️ Ответить</button><button data-a=cp>📋 Копировать текст</button><button data-a=id>🆔 Копировать ID</button>${own?'<button data-a=ed>✏️ Изменить</button>':''}<button data-a=del class=dg>🗑 Удалить</button>`,
+ s=>s.onclick=async e=>{const r=e.target.closest('[data-r]'),b=e.target.closest('[data-a]');
+  if(r){cl();r.dataset.r=='+'?pick(x=>react(m,x.u||x.n+':'+x.id)):react(m,r.dataset.r)}
+  else if(b){const a=b.dataset.a;cl();
+   if(a=='rep'){reply=m;edit=null;rping=S.ping;bar()}
+   else if(a=='cp')navigator.clipboard.writeText(m.content||'').then(()=>toast('Скопировано'));
+   else if(a=='id')navigator.clipboard.writeText(m.id).then(()=>toast('ID скопирован'));
+   else if(a=='ed'){edit=m.id;reply=null;$('#in').value=m.content;fit();bar()}
+   else if(a=='del'&&confirm('Удалить сообщение?'))try{await api(`/channels/${S.channel}/messages/${m.id}`,{method:'DELETE'})}catch(x){toast('Не удалось: '+x.message)}}})}
+function bar(){const b=$('#bar');if(!reply&&!edit){b.hidden=1;return}b.hidden=0;
+ b.innerHTML=edit?'<span>✏️ Редактирование сообщения</span><button data-x>✕</button>':`<span>↩️ Ответ <b>${esc(nm(reply.author))}</b>: ${esc((reply.content||'').slice(0,40))}</span><button data-p>${rping?'🔔 пинг':'🔕 без пинга'}</button><button data-x>✕</button>`;
+ b.onclick=e=>{if(e.target.dataset.x!==undefined){cancel();$('#in').value='';fit()}else if(e.target.dataset.p!==undefined){rping=!rping;bar()}};$('#in').focus()}
+function cancel(){reply=edit=null;pend=[];$('#att').textContent='＋';bar()}
+/* ---------- отправка ---------- */
+const fit=()=>{const a=$('#in');a.style.height='auto';a.style.height=Math.min(a.scrollHeight,140)+'px'};
+$('#in').oninput=()=>{fit();if(S.typ&&Date.now()-lt>8000){lt=Date.now();api(`/channels/${S.channel}/typing`,{method:'POST'}).catch(()=>{})}};
+async function send(){const ta=$('#in'),txt=ta.value.trim(),fl=pend.slice();if(!txt&&!fl.length)return;
+ if(edit){try{await api(`/channels/${S.channel}/messages/${edit}`,{method:'PATCH',body:{content:txt}});ta.value='';cancel();fit()}catch(e){toast('Не изменено: '+e.message)}return}
+ const rf=reply&&{message_id:reply.id,fail_if_not_exists:false},ap={parse:['users'],replied_user:!!rping};ta.value='';cancel();fit();
+ const run=async()=>{try{const parts=txt.match(/[\s\S]{1,1990}/g)||[''];
+  for(let i=0;i<parts.length;i++){const b={content:parts[i],allowed_mentions:ap};if(i==0&&rf)b.message_reference=rf;let body=b;
+   if(i==parts.length-1&&fl.length){body=new FormData();body.append('payload_json',JSON.stringify(b));fl.forEach((f,j)=>body.append('files['+j+']',f,f.name))}
+   live(await api(`/channels/${S.channel}/messages`,{method:'POST',body}))}}
+  catch(e){toast('Не отправлено: '+e.message);if(!ta.value)ta.value=txt;fit()}};
+ if(dly){const d=dly;dly=0;toast('Отправлю через '+d+' с');setTimeout(run,d*1000)}else run()}
+$('#snd').onclick=send;$('#att').onclick=()=>$('#fi').click();
+$('#fi').onchange=e=>{pend=[...e.target.files].filter(f=>f.size<25e6||(toast('Файл >25 МБ пропущен'),0));$('#att').textContent=pend.length?'📎'+pend.length:'＋';e.target.value=''};
+$('#emo').onclick=()=>pick(x=>ins(x.u||`<${x.a?'a':''}:${x.n}:${x.id}>`));
+/* ---------- фан ---------- */
+const FX={'sPoNgE':t=>[...t].map((c,i)=>i%2?c.toUpperCase():c.toLowerCase()).join(''),'👏 хлопки':t=>t.split(/\s+/).join(' 👏 '),
+'ｗｉｄｅ':t=>[...t].map(c=>c==' '?'\u3000':c>='!'&&c<='~'?String.fromCharCode(c.charCodeAt(0)+65248):c).join(''),
+'ⓒⓘⓡⓒⓛⓔⓢ':t=>[...t].map(c=>/[a-z]/.test(c)?String.fromCharCode(c.charCodeAt(0)+9327):/[A-Z]/.test(c)?String.fromCharCode(c.charCodeAt(0)+9333):c).join(''),
+'Zalgo':t=>[...t].map(c=>c+[...Array(3)].map(()=>String.fromCharCode(768+Math.random()*60|0)).join('')).join(''),
+'🔄 наоборот':t=>[...t].reverse().join(''),'uwu':t=>t.replace(/[rl]/g,'w').replace(/[RL]/g,'W')+' uwu','||спойлер||':t=>'||'+t+'||'};
+$('#fun').onclick=()=>{const K=Object.keys(FX),q=S.quick.split('\n').filter(Boolean);
+ sh(`<h3>⚡ Фан-функции</h3><div class=gr>${K.map((k,i)=>`<button data-f=${i}>${k}</button>`).join('')}<button data-s=roll>🎲 d20</button><button data-s=shrug>¯\\_(ツ)_/¯</button><button data-s=dly>⏱ С задержкой</button><button data-s=exp>💾 Экспорт чата</button></div>
+ <h3 style="margin-top:12px">Быстрые фразы</h3><div class=gr>${q.map((x,i)=>`<button data-q=${i}>${esc(x)}</button>`).join('')||'<i>Добавь в настройках</i>'}</div>`,
+ s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;cl();
+  if(d.f)$('#in').value=FX[K[d.f]]($('#in').value)||'',fit();else if(d.q)ins(q[d.q]);
+  else if(d.s=='roll')ins('🎲 '+(1+Math.random()*20|0));else if(d.s=='shrug')ins('¯\\\\\\_(ツ)\\_/¯');
+  else if(d.s=='dly'){const n=+prompt('Через сколько секунд отправить следующее сообщение?','10');if(n>0){dly=n;toast('Следующее сообщение уйдёт через '+n+' с')}}
+  else if(d.s=='exp'){const t=msgs.map(m=>`[${new Date(m.timestamp).toLocaleString('ru')}] ${nm(m.author)}: ${m.content}`).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download='chat.txt';a.click()}})};
+/* ---------- каналы / настройки / жесты ---------- */
+const chans=()=>{sh(`<h3>Каналы</h3>${gch.filter(c=>c.type==0||c.type==5).sort((a,b)=>a.position-b.position).map(c=>`<button data-c="${c.id}">${c.id==S.channel?'● ':'# '}${esc(c.name)}</button>`).join('')}<input id=ci placeholder="Или ID канала / ЛС" style="width:100%;margin-top:8px"><button data-c=x>Открыть по ID</button>`,
+ s=>s.onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;const id=b.dataset.c=='x'?s.querySelector('#ci').value.trim():b.dataset.c,old=S.channel;if(!id)return;cl();
+  try{await open(id)}catch(x){toast('Нет доступа: '+x.message);try{await open(old)}catch(_){}}})};
+$('#bch').onclick=$('#ht').onclick=chans;$('#bs').onclick=()=>{const f=$('#flt');f.hidden=!f.hidden;f.value='';rr();!f.hidden&&f.focus()};$('#flt').oninput=rr;
+$('#bset').onclick=()=>sh(`<h3>⚙️ Настройки</h3>
+<label>Тема<select id=s_theme><option value=dark>Тёмная</option><option value=amoled>AMOLED</option><option value=light>Светлая</option></select></label>
+<label>Акцент<input type=color id=s_ac></label><label>Размер текста<input type=range id=s_fs min=12 max=22></label><label>Скругление аватарок<input type=range id=s_r min=0 max=50></label>
+<label>Фон чата (URL)<input id=s_bg placeholder="https://…"></label>
+<label>Группировать сообщения<input type=checkbox id=s_grp></label><label>Показывать время<input type=checkbox id=s_ts></label>
+<label>Пинг при ответе по умолчанию<input type=checkbox id=s_ping></label><label>Показывать «печатает…»<input type=checkbox id=s_typ></label>
+<label>Опрос, сек (без gateway)<input type=number id=s_poll min=2 max=30 style="width:70px"></label>
+<label style="display:block">Быстрые фразы (по строке)<textarea id=s_quick rows=3 style="width:100%;margin-top:4px"></textarea></label>
+<button id=lo class=dg>Выйти (стереть токен)</button>`,s=>{
+ for(const k of ['theme','ac','fs','r','bg','grp','ts','ping','typ','poll','quick']){const el=s.querySelector('#s_'+k);if(el.type=='checkbox')el.checked=!!S[k];else el.value=S[k];
+  el.oninput=()=>{S[k]=el.type=='checkbox'?+el.checked:el.type=='range'||el.type=='number'?+el.value:el.value;save();theme();rr()}}
+ s.querySelector('#lo').onclick=()=>{if(confirm('Стереть токен и выйти?')){S.token='';save();location.reload()}}});
+$('#list').onclick=e=>{const t=e.target;
+ if(t.closest('a'))return;if(t.classList.contains('spo')){t.classList.toggle('on');return}
+ const r=t.closest('.rx');if(r){const m=msgs.find(x=>x.id==t.closest('.m').dataset.id);return m&&react(m,r.dataset.e)}
+ if(t.dataset.z){$('#lb').innerHTML=`<img src="${t.dataset.z}">`;$('#lb').hidden=0;return}
+ const j=t.closest('.rp');if(j){const el=j.dataset.j&&document.querySelector(`[data-id="${j.dataset.j}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('fl');setTimeout(()=>el.classList.remove('fl'),1300)}else toast('Сообщение выше — прокрути вверх для подгрузки');return}
+ const m=t.closest('.m');m&&act(m.dataset.id)};
+$('#lb').onclick=()=>$('#lb').hidden=1;
+let x0,y0;$('#list').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+$('#list').addEventListener('touchend',e=>{const t=e.changedTouches[0];if(t.clientX-x0>90&&Math.abs(t.clientY-y0)<30){const m=e.target.closest('.m'),o=m&&msgs.find(x=>x.id==m.dataset.id);if(o&&!o.sys){reply=o;edit=null;rping=S.ping;bar();navigator.vibrate&&navigator.vibrate(15)}}},{passive:true});
+theme();
+</script></body></html>
